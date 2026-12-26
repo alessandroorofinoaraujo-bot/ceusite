@@ -2,7 +2,7 @@ const root = document.documentElement;
 const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
 const rail = document.querySelector('.project-rail');
-const projects = [...rail.querySelectorAll('article')];
+const projects = [...rail.querySelectorAll(':scope > article')];
 const menu = document.querySelector('#menu');
 const menuButton = document.querySelector('.menu-button');
 const skyButton = document.querySelector('.sky-button');
@@ -97,7 +97,7 @@ function draw() {
   const headerHeight = document.querySelector('.nav-shell').getBoundingClientRect().height;
   const railBounds = rail.getBoundingClientRect();
   const activeSection = navigation.findLast(item => item.section.getBoundingClientRect().top <= headerHeight + 45);
-  const activeProject = projects.findLastIndex(project => project.getBoundingClientRect().top < height * .59);
+  const activeProject = projects.findLastIndex(project => project.getBoundingClientRect().top <= headerHeight + 45);
 
   header.classList.toggle('scrolled', currentScroll > 20);
   if (activeSection !== currentSection) {
@@ -194,7 +194,7 @@ if (typeof viewer.showModal === 'function') {
   let opener;
 
   document.querySelector('main').addEventListener('click', event => {
-    const link = event.target.closest('.episode a, .event a');
+    const link = event.target.closest('.episode a, a[data-art]');
     if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     opener = link;
